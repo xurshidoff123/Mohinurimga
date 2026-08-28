@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohinur uchun maxsus!</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            overflow: hidden;
+            touch-action: none;
+        }
+        #container {
+            padding: 20px;
+            z-index: 10;
+        }
+        h1 {
+            color: #ff4d4d;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            padding: 0 20px;
+            text-shadow: 1px 1px 5px rgba(255, 77, 77, 0.2);
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            transition: 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        #yes {
+            background-color: #4CAF50;
+            z-index: 5;
+        }
+        #yes:hover {
+            background-color: #45a049;
+            transform: scale(1.1);
+        }
+        
+        /* Yo'q tugmasi uchun maxsus o'ram */
+        #no-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 110px; /* Yo'q tugmasining o'lchamini ushlab turish uchun */
+            height: 55px;
+        }
+        
+        /* Tugma qochib ketganda ostidan chiqadigan matn va "Ha" tugmasi vazifasini bajaruvchi qism */
+        #hidden-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #d81b60;
+            font-weight: bold;
+            font-size: 0.9em;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+            cursor: pointer;
+            background-color: #fce4ec;
+            padding: 10px 15px;
+            border-radius: 15px;
+            border: 2px dashed #f06292;
+        }
+        
+        #hidden-content:hover {
+            background-color: #f8bbd0;
+        }
+
+        #no {
+            background-color: #f44336;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+        
+        .note {
+            position: fixed;
+            bottom: 20px;
+            font-size: 0.8em;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="nahotki.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="container">
+        <h1 id="question">Meni yaxshi ko'rasizmi? 🌹</h1>
+        <div class="buttons" id="btn-group">
+            <button id="yes" onclick="nextQuestion()">Ha</button>
+            
+            <div id="no-wrapper">
+                <!-- Tugma ostidagi yashirin javob, bossa keyingi savolga o'tadi -->
+                <div id="hidden-content" onclick="nextQuestion()">
+                    Bu yerda ham<br>"Ha" yashiringan! 😉
+                </div>
+                <button id="no" onmouseover="moveButton()" ontouchstart="moveButton()">Yo'q</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="note">Ovozni yoqishni unutmang 🎵</div>
+
+    <script>
+        let step = 1;
+        
+        function nextQuestion() {
+            let audio = document.getElementById('bg-music');
+            if(audio.paused) {
+                audio.play().catch(e => console.log("Brauzer avtomatik musiqani chekladi"));
+            }
+
+            if (step === 1) {
+                document.getElementById('question').innerText = "Sizni uchrashuvga taklif qilsam rozimisiz? 🥺";
+                step = 2;
+                
+                // Tugmalarni dastlabki holatiga qaytarish
+                const btnNo = document.getElementById('no');
+                btnNo.style.position = 'absolute';
+                btnNo.style.left = '0';
+                btnNo.style.top = '0';
+                
+                document.getElementById('hidden-content').style.opacity = '0';
+            } else if (step === 2) {
+                document.getElementById('container').innerHTML = "<h1>Uraaa! Men dunyodagi eng baxtli insonman! 🎉 Tez orada joy va vaqtni aytaman! ❤️</h1>";
+                document.querySelector('.note').style.display = 'none';
+            }
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('no');
+            const hiddenContent = document.getElementById('hidden-content');
+            
+            // Yashirin xabarni ko'rsatish
+            hiddenContent.style.opacity = '1';
+            
+            // Ekrandan chiqib ketmasligi uchun hisob-kitob
+            const maxX = window.innerWidth - btn.offsetWidth - 20;
+            const maxY = window.innerHeight - btn.offsetHeight - 20;
+            
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            btn.style.position = 'fixed';
+            btn.style.left = Math.max(10, x) + 'px';
+            btn.style.top = Math.max(10, y) + 'px';
+        }
+    </script>
+</body>
+</html>
