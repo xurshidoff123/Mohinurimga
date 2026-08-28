@@ -56,15 +56,13 @@
             transform: scale(1.1);
         }
         
-        /* Yo'q tugmasi uchun maxsus o'ram */
         #no-wrapper {
             position: relative;
             display: inline-block;
-            width: 110px; /* Yo'q tugmasining o'lchamini ushlab turish uchun */
+            width: 110px;
             height: 55px;
         }
         
-        /* Tugma qochib ketganda ostidan chiqadigan matn va "Ha" tugmasi vazifasini bajaruvchi qism */
         #hidden-content {
             position: absolute;
             top: 50%;
@@ -84,18 +82,16 @@
             border: 2px dashed #f06292;
         }
         
-        #hidden-content:hover {
-            background-color: #f8bbd0;
-        }
-
         #no {
             background-color: #f44336;
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 110px; 
+            height: 55px; 
             z-index: 10;
+            padding: 0; 
+            line-height: 55px;
         }
         
         .note {
@@ -118,7 +114,6 @@
             <button id="yes" onclick="nextQuestion()">Ha</button>
             
             <div id="no-wrapper">
-                <!-- Tugma ostidagi yashirin javob, bossa keyingi savolga o'tadi -->
                 <div id="hidden-content" onclick="nextQuestion()">
                     Bu yerda ham<br>"Ha" yashiringan! 😉
                 </div>
@@ -142,7 +137,6 @@
                 document.getElementById('question').innerText = "Sizni uchrashuvga taklif qilsam rozimisiz? 🥺";
                 step = 2;
                 
-                // Tugmalarni dastlabki holatiga qaytarish
                 const btnNo = document.getElementById('no');
                 btnNo.style.position = 'absolute';
                 btnNo.style.left = '0';
@@ -159,10 +153,8 @@
             const btn = document.getElementById('no');
             const hiddenContent = document.getElementById('hidden-content');
             
-            // Yashirin xabarni ko'rsatish
             hiddenContent.style.opacity = '1';
             
-            // Ekrandan chiqib ketmasligi uchun hisob-kitob
             const maxX = window.innerWidth - btn.offsetWidth - 20;
             const maxY = window.innerHeight - btn.offsetHeight - 20;
             
